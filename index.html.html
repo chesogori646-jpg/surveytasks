@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SurveyTask - Earn to M-Pesa</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(180deg, #061A12 0%, #0A2A1C 50%, #061A12 100%);
+    color: #EAF7EF;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 18px 40px;
+    position: relative;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0 24px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-icon {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #17C964, #0E8A46);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 14px rgba(23,201,100,0.35);
+  }
+  .brand-name { font-weight: 700; font-size: 17px; letter-spacing: -0.3px; }
+  .brand-sub { font-size: 11px; color: #7FBF9C; }
+  .rating-pill {
+    background: rgba(23,201,100,0.12);
+    border: 1px solid rgba(23,201,100,0.3);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    display: flex; align-items: center; gap: 5px;
+    color: #B8E8CC;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 10px 0 6px;
+    animation: fadeUp 0.7s ease-out;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(23,201,100,0.14);
+    border: 1px solid rgba(23,201,100,0.35);
+    color: #4ADE80;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: #34D976; }
+  .hero p {
+    color: #9FCBB0;
+    font-size: 14.5px;
+    line-height: 1.5;
+    max-width: 340px;
+    margin: 0 auto 22px;
+  }
+
+  /* M-Pesa payout card */
+  .payout-card {
+    background: linear-gradient(145deg, #0D2818, #0A1F13);
+    border: 1px solid rgba(23,201,100,0.25);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 0 0 22px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    animation: fadeUp 0.8s ease-out 0.1s both;
+  }
+  .payout-header {
+    background: linear-gradient(90deg, #17C964, #0E9950);
+    padding: 14px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .payout-header-left { display: flex; align-items: center; gap: 8px; }
+  .payout-header-left span { font-size: 13px; font-weight: 700; color: #06210F; }
+  .mpesa-logo {
+    background: #06210F; color: #17C964;
+    font-size: 10px; font-weight: 800;
+    padding: 3px 8px; border-radius: 6px;
+    letter-spacing: 0.5px;
+  }
+  .payout-body { padding: 20px 18px 18px; }
+  .balance-label { font-size: 12px; color: #7FBF9C; margin-bottom: 4px; }
+  .balance-amount {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    display: flex; align-items: baseline; gap: 4px;
+  }
+  .balance-amount .cur { font-size: 18px; color: #4ADE80; font-weight: 700; }
+
+  .notes-row {
+    display: flex; gap: 6px; margin-bottom: 16px;
+  }
+  .note {
+    flex: 1;
+    height: 34px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    color: rgba(255,255,255,0.9);
+  }
+  .note-1000 { background: #6B3FA0; }
+  .note-500 { background: #C4922E; }
+  .note-200 { background: #1F7A3D; }
+  .note-100 { background: #3B6EA5; }
+  .note-50 { background: #A63D3D; }
+
+  .withdraw-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #FF3B3B, #D91E1E);
+    border: none;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 14px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(217,30,30,0.45);
+    animation: pulse-red 2s infinite;
+  }
+
+  @keyframes pulse-red {
+    0%, 100% { box-shadow: 0 6px 20px rgba(217,30,30,0.45); }
+    50% { box-shadow: 0 6px 28px rgba(217,30,30,0.7); }
+  }
+
+  /* Stats row */
+  .stats-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+    animation: fadeUp 0.8s ease-out 0.2s both;
+  }
+  .stat {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 14px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 18px; font-weight: 800; color: #4ADE80; }
+  .stat-label { font-size: 10.5px; color: #8FB8A0; margin-top: 3px; }
+
+  /* Features */
+  .features {
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s ease-out 0.3s both;
+  }
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 8px;
+  }
+  .feature-icon {
+    width: 36px; height: 36px;
+    background: rgba(23,201,100,0.15);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .feature-text { font-size: 13.5px; color: #D8F0E0; font-weight: 500; }
+  .feature-sub { font-size: 11.5px; color: #7FBF9C; }
+
+  /* CTA */
+  .cta-section {
+    text-align: center;
+    animation: fadeUp 0.8s ease-out 0.4s both;
+  }
+  .cta-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #22E077, #0E9950);
+    border: none;
+    color: #062713;
+    font-size: 16.5px;
+    font-weight: 800;
+    padding: 17px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(23,201,100,0.4);
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .cta-progress {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0%;
+    background: rgba(6,39,19,0.18);
+    transition: width 1.1s linear;
+  }
+  .cta-btn span.label { position: relative; z-index: 2; }
+  .cta-note {
+    font-size: 11.5px;
+    color: #7FBF9C;
+    margin-top: 12px;
+  }
+  .install-count {
+    font-size: 11.5px;
+    color: #7FBF9C;
+    margin-top: 6px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Popup */
+  .popup-overlay {
+    position: fixed; inset: 0;
+    background: rgba(3,15,9,0.75);
+    display: none;
+    align-items: center; justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .popup-overlay.active { display: flex; }
+  .popup-box {
+    background: linear-gradient(160deg, #0D2818, #071A10);
+    border: 1px solid rgba(23,201,100,0.3);
+    border-radius: 20px;
+    padding: 28px 24px;
+    max-width: 340px;
+    width: 100%;
+    text-align: center;
+    animation: popIn 0.35s ease-out;
+    position: relative;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .popup-icon { font-size: 46px; margin-bottom: 12px; }
+  .popup-title { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+  .popup-title span { color: #34D976; }
+  .popup-text { font-size: 13.5px; color: #A8D4BB; line-height: 1.5; margin-bottom: 20px; }
+  .popup-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #22E077, #0E9950);
+    border: none;
+    color: #062713;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 14px;
+    border-radius: 12px;
+  }
+  .popup-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    color: #A8D4BB;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+  }
+  .popup-close:active {
+    background: rgba(255,255,255,0.15);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="brand">
+      <div class="brand-icon">📋</div>
+      <div>
+        <div class="brand-name">SurveyTask</div>
+        <div class="brand-sub">Earn to M-Pesa</div>
+      </div>
+    </div>
+    <div class="rating-pill">⭐ 4.6</div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-badge">KSh 1,000 Welcome Bonus</div>
+    <h1>Answer Surveys.<br>Get Paid <span>Straight to M-Pesa</span></h1>
+    <p>Complete simple tasks and surveys in your free time. Withdraw your earnings directly to M-Pesa — no bank account needed.</p>
+  </div>
+
+  <div class="payout-card">
+    <div class="payout-header">
+      <div class="payout-header-left">
+        <span>Your Earnings</span>
+      </div>
+      <div class="mpesa-logo">M-PESA</div>
+    </div>
+    <div class="payout-body">
+      <div class="balance-label">Available balance</div>
+      <div class="balance-amount"><span class="cur">KSh</span>2,450.00</div>
+      <div class="notes-row">
+        <div class="note note-1000">1000</div>
+        <div class="note note-500">500</div>
+        <div class="note note-200">200</div>
+        <div class="note note-100">100</div>
+        <div class="note note-50">50</div>
+      </div>
+      <button class="withdraw-btn" onclick="startRedirect()">Withdraw to M-Pesa</button>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-num">50K+</div>
+      <div class="stat-label">Active Users</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">KSh 8M+</div>
+      <div class="stat-label">Paid Out</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4.6★</div>
+      <div class="stat-label">App Rating</div>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">📝</div>
+      <div>
+        <div class="feature-text">Quick Surveys</div>
+        <div class="feature-sub">Just 5–10 minutes per task</div>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">⚡</div>
+      <div>
+        <div class="feature-text">Instant M-Pesa Payouts</div>
+        <div class="feature-sub">Withdraw anytime, no minimums</div>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🎁</div>
+      <div>
+        <div class="feature-text">Sign-up Bonus</div>
+        <div class="feature-sub">KSh 1,000 credited on registration</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <button class="cta-btn" id="ctaBtn" onclick="startRedirect()">
+      <div class="cta-progress" id="ctaProgress"></div>
+      <span class="label" id="ctaLabel">Start Earning Now</span>
+    </button>
+    <div class="cta-note">Free to join · Available on Google Play</div>
+    <div class="install-count">10,000+ downloads this month</div>
+  </div>
+
+</div>
+
+<div class="popup-overlay" id="popup">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+    <div class="popup-icon">🎉</div>
+    <div class="popup-title">Welcome Bonus: <span>KSh 1,000</span></div>
+    <div class="popup-text">Install SurveyTask now and get KSh 1,000 credited to your account instantly. Start completing surveys and withdraw to M-Pesa today.</div>
+    <button class="popup-btn" onclick="closePopup()">Got It</button>
+  </div>
+</div>
+
+<script>
+  const PLAY_URL = "https://play.google.com/store/apps/details?id=com.surveyearn.easytasks";
+  let redirecting = false;
+
+  function startRedirect() {
+    if (redirecting) return;
+    redirecting = true;
+    const progress = document.getElementById('ctaProgress');
+    const label = document.getElementById('ctaLabel');
+    progress.style.width = '100%';
+    label.textContent = 'Redirecting...';
+    setTimeout(() => {
+      window.location.href = PLAY_URL;
+    }, 1000);
+  }
+
+  function closePopup() {
+    document.getElementById('popup').classList.remove('active');
+  }
+
+  // Auto-show popup shortly after page load
+  setTimeout(() => {
+    if (!redirecting) {
+      document.getElementById('popup').classList.add('active');
+    }
+  }, 3500);
+</script>
+
+</body>
+</html>
